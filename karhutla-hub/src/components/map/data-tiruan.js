@@ -1,108 +1,42 @@
-import { STATUS_LAPORAN } from "../laporan/status";
+// File: src/components/map/data-tiruan.js
+// Konfigurasi status kejadian karhutla SIGAPI.
+// PERHATIAN: Seluruh data wilayah provinsi dan laporan kejadian diambil 100%
+// langsung dari Database Supabase (tabel 'wilayah' dan 'laporan').
 
-// TODO: ganti konfigurasi status peta ini dengan konfigurasi publik Rafa.
+import { STATUS_LAPORAN, STATUS_LAPORAN_LABEL } from "@/lib/constants/status";
+
 export const STATUS_KEJADIAN = Object.freeze({
   TERVERIFIKASI: STATUS_LAPORAN.TERVERIFIKASI,
   DITANGANI: STATUS_LAPORAN.DITANGANI,
   SELESAI: STATUS_LAPORAN.SELESAI,
+  MENUNGGU_VERIFIKASI: STATUS_LAPORAN.MENUNGGU_VERIFIKASI,
+  DITOLAK: STATUS_LAPORAN.DITOLAK,
 });
 
 export const KONFIGURASI_STATUS = Object.freeze({
-  [STATUS_KEJADIAN.TERVERIFIKASI]: {
-    label: "Terverifikasi",
-    warna: "#dc2626",
-  },
   [STATUS_KEJADIAN.DITANGANI]: {
-    label: "Sedang ditangani",
-    warna: "#d97706",
+    label: STATUS_LAPORAN_LABEL.ditangani,
+    warna: "#dc2626", // Merah: Sedang ditangani pemadam
+    keterangan: "Titik api aktif dalam proses pemadaman oleh regu darat/udara.",
+  },
+  [STATUS_KEJADIAN.TERVERIFIKASI]: {
+    label: STATUS_LAPORAN_LABEL.terverifikasi,
+    warna: "#2563eb", // Biru: Terverifikasi valid
+    keterangan: "Laporan valid telah dikonfirmasi petugas, menunggu penugasan tim.",
+  },
+  [STATUS_KEJADIAN.MENUNGGU_VERIFIKASI]: {
+    label: STATUS_LAPORAN_LABEL.menunggu_verifikasi,
+    warna: "#d97706", // Amber/Oranye: Menunggu verifikasi
+    keterangan: "Laporan baru dari masyarakat, menunggu pengecekan keabsahan.",
   },
   [STATUS_KEJADIAN.SELESAI]: {
-    label: "Selesai",
-    warna: "#16a34a",
+    label: STATUS_LAPORAN_LABEL.selesai,
+    warna: "#16a34a", // Hijau: Berhasil dipadamkan
+    keterangan: "Api berhasil dipadamkan tuntas dan lokasi telah didinginkan.",
+  },
+  [STATUS_KEJADIAN.DITOLAK]: {
+    label: STATUS_LAPORAN_LABEL.ditolak,
+    warna: "#64748b", // Abu-abu: Ditolak / fiktif
+    keterangan: "Laporan dibatalkan karena tidak valid atau titik api tidak ditemukan.",
   },
 });
-
-// TODO: ganti dengan query asli dari src/queries/ setelah query Rafa siap.
-export const DATA_TIRUAN_KEJADIAN = [
-  {
-    id: "karhutla-001",
-    lat: -0.7893,
-    lng: 113.9213,
-    wilayah: "Kabupaten Kapuas, Kalimantan Tengah",
-    status: STATUS_KEJADIAN.TERVERIFIKASI,
-    waktu: "2025-08-12T08:30:00+07:00",
-    deskripsi: "Asap terlihat di area lahan dekat permukiman dan kebun.",
-  },
-  {
-    id: "karhutla-002",
-    lat: 0.5071,
-    lng: 101.4478,
-    wilayah: "Kota Pekanbaru, Riau",
-    status: STATUS_KEJADIAN.DITANGANI,
-    waktu: "2025-08-11T14:15:00+07:00",
-    deskripsi: "Petugas melakukan pemeriksaan dan pemadaman di lokasi.",
-  },
-  {
-    id: "karhutla-003",
-    lat: -2.1316,
-    lng: 106.1169,
-    wilayah: "Kabupaten Bangka, Kepulauan Bangka Belitung",
-    status: STATUS_KEJADIAN.SELESAI,
-    waktu: "2025-08-10T10:00:00+07:00",
-    deskripsi: "Api berhasil dipadamkan dan lokasi sudah diperiksa kembali.",
-  },
-  {
-    id: "karhutla-004",
-    lat: -1.6815,
-    lng: 110.5117,
-    wilayah: "Kabupaten Ketapang, Kalimantan Barat",
-    status: STATUS_KEJADIAN.DITANGANI,
-    waktu: "2025-08-09T16:45:00+07:00",
-    deskripsi: "Tim gabungan berada di lokasi untuk mencegah api meluas.",
-  },
-  {
-    id: "karhutla-005",
-    lat: -3.3194,
-    lng: 114.5908,
-    wilayah: "Kota Banjarmasin, Kalimantan Selatan",
-    status: STATUS_KEJADIAN.TERVERIFIKASI,
-    waktu: "2025-08-08T09:20:00+07:00",
-    deskripsi: "Titik panas telah dikonfirmasi dan menunggu penanganan.",
-  },
-  {
-    id: "karhutla-006",
-    lat: -0.9471,
-    lng: 100.4172,
-    wilayah: "Kota Padang, Sumatera Barat",
-    status: STATUS_KEJADIAN.SELESAI,
-    waktu: "2025-08-07T13:10:00+07:00",
-    deskripsi: "Pemadaman selesai, kondisi area dilaporkan terkendali.",
-  },
-  {
-    id: "karhutla-007",
-    lat: -2.9909,
-    lng: 104.7566,
-    wilayah: "Kota Palembang, Sumatera Selatan",
-    status: STATUS_KEJADIAN.DITANGANI,
-    waktu: "2025-08-06T11:35:00+07:00",
-    deskripsi: "Petugas melakukan pembasahan pada lahan yang terdampak.",
-  },
-  {
-    id: "karhutla-008",
-    lat: -7.2575,
-    lng: 112.7521,
-    wilayah: "Kota Surabaya, Jawa Timur",
-    status: STATUS_KEJADIAN.TERVERIFIKASI,
-    waktu: "2025-08-05T07:50:00+07:00",
-    deskripsi: "Laporan asap sedang diverifikasi oleh petugas setempat.",
-  },
-  {
-    id: "karhutla-009",
-    lat: -8.65,
-    lng: 115.2167,
-    wilayah: "Kota Denpasar, Bali",
-    status: STATUS_KEJADIAN.SELESAI,
-    waktu: "2025-08-04T15:05:00+07:00",
-    deskripsi: "Sumber api telah ditangani dan tidak ditemukan titik aktif.",
-  },
-];

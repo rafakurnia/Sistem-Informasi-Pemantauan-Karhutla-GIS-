@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const relatedLinks = [
   { label: "Peta Interaktif", href: "/" },
@@ -30,6 +33,9 @@ function FooterLinks({ links }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/peta") return null;
+
   return (
     <footer className="site-footer">
       <div className="site-footer-brand-row">
