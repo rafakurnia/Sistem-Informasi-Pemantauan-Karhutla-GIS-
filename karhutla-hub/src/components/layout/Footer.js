@@ -3,14 +3,16 @@ import Link from "next/link";
 
 const relatedLinks = [
   { label: "Peta Interaktif", href: "/" },
+  { label: "Data", href: "/data" },
+  { label: "Publikasi", href: "/publikasi" },
   { label: "Dasbor", href: "/dashboard/admin" },
-  { label: "Pelaporan", href: "/pelaporan" },
+  { label: "Buat Laporan", href: "/dashboard/pelapor" },
 ];
 
 const guideLinks = [
-  { label: "Data Karhutla", href: "/data/karhutla" },
-  { label: "Publikasi", href: "/publikasi" },
-  { label: "Panduan", href: "/panduan" },
+  { label: "Panduan Peta GIS", href: "/panduan-gis" },
+  { label: "Berita", href: "/berita" },
+  { label: "Tentang Kami", href: "/tentang-kami" },
 ];
 
 function FooterLinks({ links }) {

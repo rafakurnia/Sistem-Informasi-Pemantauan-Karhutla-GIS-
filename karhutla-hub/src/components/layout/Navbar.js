@@ -15,18 +15,12 @@ const navigationItems = [
       { label: "Buat Laporan", href: "/dashboard/pelapor" },
     ],
   },
-  {
-    label: "Data",
-    children: [
-      { label: "Data Karhutla", href: "/data/karhutla" },
-      { label: "Statistik Hotspot", href: "/data/hotspot" },
-    ],
-  },
+  { label: "Data", href: "/data" },
   {
     label: "Publikasi",
     children: [
       { label: "Daftar Publikasi", href: "/publikasi" },
-      { label: "Panduan Peta GIS", href: "/publikasi/panduan-gis" },
+      { label: "Panduan Peta GIS", href: "/panduan-gis" },
     ],
   },
   { label: "Berita", href: "/berita" },

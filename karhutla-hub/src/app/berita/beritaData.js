@@ -1,0 +1,135 @@
+export const BERITA_KARHUTLA = [
+  {
+    id: "hotspot-sumatera-2026-12-01",
+    slug: "enam-titik-panas-sumatera-riau-nihil-hotspot",
+    judul: "Enam Titik Panas Terdeteksi di Sumatera, Riau Nihil Hotspot",
+    kategori: "Peringatan Dini",
+    wilayah: "Pekanbaru, Riau & Wilayah Sumatera",
+    sumber: "BMKG Stasiun Pekanbaru / Cakaplah",
+    sumberUrl:
+      "https://www.cakaplah.com/berita/baca/142877/2026/12/01/enam-titik-panas-terdeteksi-di-sumatera-riau-nihil/#sthash.vcTOb14n.dpbs",
+    gambar: "/images/berita/berita-1-riau.jpg",
+    tanggalTerbit: "2026-12-01T00:00:00+07:00",
+    tanggalLabel: "1 Desember 2026",
+    unggulan: true,
+    ringkasan:
+      "BMKG Stasiun Pekanbaru mencatat enam titik panas di Sumatera pada 1 Desember 2026. Tiga berada di Kepulauan Bangka Belitung, dua di Sumatera Selatan, satu di Jambi, sementara Riau nihil hotspot.",
+    isi: [
+      "Pemantauan citra satelit BMKG Stasiun Pekanbaru pada Selasa, 1 Desember 2026, mendeteksi enam titik panas di wilayah Sumatera. Informasi tersebut disampaikan oleh Forecaster On Duty BMKG Stasiun Pekanbaru, Alfa Nataris.",
+      "Titik panas tersebar di tiga provinsi. Kepulauan Bangka Belitung mencatat tiga titik, Sumatera Selatan dua titik, dan Jambi satu titik. Pada pemantauan yang sama, Provinsi Riau tidak mencatat hotspot.",
+      "BMKG juga melaporkan kondisi cuaca Riau dengan suhu udara sekitar 23–33 derajat Celsius dan kelembapan 60–95 persen. Angka ini merupakan kondisi cuaca wilayah Riau pada hari laporan, bukan ukuran intensitas kebakaran.",
+      "Titik panas merupakan hasil pemantauan satelit untuk membantu mendeteksi anomali suhu permukaan. Temuan tersebut menjadi petunjuk pemantauan dan tidak dengan sendirinya memastikan adanya kebakaran; pemeriksaan lapangan tetap diperlukan.",
+    ],
+  },
+  {
+    id: "hotspot-sumsel-2026-11-30",
+    slug: "hotspot-sumsel-tersisa-tiga-titik-hujan-merata",
+    judul: "Hotspot Sumsel Tersisa 3 Titik, Turun Drastis Karena Hujan Mulai Merata",
+    kategori: "Peringatan Dini",
+    wilayah: "Provinsi Sumatera Selatan",
+    sumber: "BPBD Sumatera Selatan / detikSumbagsel",
+    sumberUrl:
+      "https://www.detik.com/sumbagsel/berita/d-8775988/hotspot-sumsel-tersisa-3-titik-turun-karena-hujan-mulai-merata",
+    gambar: "/images/berita/berita-2-hujan-sumsel.jpg",
+    tanggalTerbit: "2026-11-30T09:29:00+07:00",
+    tanggalLabel: "30 November 2026",
+    unggulan: false,
+    ringkasan:
+      "BPBD Sumatera Selatan menyebut pantauan Sipongi menyisakan tiga hotspot di Muara Enim, Ogan Komering Ilir, dan Ogan Komering Ulu Timur. Hujan yang mulai merata menekan jumlah titik panas.",
+    isi: [
+      "Dalam laporan yang terbit pada 30 November 2026, detikSumbagsel mengutip Kepala Bidang Penanganan Darurat BPBD Sumatera Selatan, Sudirman, mengenai penurunan sebaran hotspot di provinsi tersebut. Data pemantauan yang dirujuk berasal dari aplikasi Sipongi.",
+      "Tiga wilayah yang disebut dalam laporan adalah Muara Enim, Ogan Komering Ilir (OKI), dan Ogan Komering Ulu Timur (OKU Timur). Jumlah itu lebih rendah dibandingkan periode puncak musim kemarau pada September hingga Oktober.",
+      "BPBD mengaitkan penurunan tersebut dengan hujan yang mulai turun lebih merata di Sumatera Selatan sepanjang November. Patroli yang dirujuk dalam laporan tidak menemukan kejadian karhutla di lokasi pantauan.",
+      "Laporan itu juga mengingatkan bahwa hotspot satelit tidak selalu berarti titik api atau kebakaran terkonfirmasi. Pemeriksaan dan patroli lapangan tetap menjadi bagian penting untuk memastikan kondisi sebenarnya.",
+    ],
+  },
+  {
+    id: "rekap-hotspot-sumsel-november-2026",
+    slug: "hujan-mulai-turun-hotspot-sumsel-november-menyusut",
+    judul: "Hujan Mulai Turun, Jumlah Titik Panas di Sumatera Selatan Menyusut Drastis",
+    kategori: "Peringatan Dini",
+    wilayah: "Sumatera Selatan",
+    sumber: "BPBD Sumatera Selatan / Sumsel.co",
+    sumberUrl:
+      "https://sumsel.co/baca/hujan-mulai-turun-jumlah-titik-panas-di-sumatera-selatan-november-2026-menyusut-drastis",
+    gambar: "/images/berita/berita-3-menyusut-sumsel.jpg",
+    tanggalTerbit: "2026-12-01T00:00:00+07:00",
+    tanggalLabel: "1 Desember 2026 · Rekap November",
+    unggulan: false,
+    ringkasan:
+      "BPBD Sumatera Selatan mencatat 1.536 hotspot selama November 2026, turun dari 43.384 titik pada Oktober. Hujan yang mulai turun sejak awal November disebut sebagai salah satu faktor penurunan.",
+    isi: [
+      "Dalam laporan yang diterbitkan pada 1 Desember 2026, Sumsel.co merangkum data BPBD Sumatera Selatan untuk periode November. Akumulasi hotspot selama bulan tersebut tercatat 1.536 titik, jauh di bawah 43.384 titik yang tercatat pada Oktober.",
+      "Kabupaten Ogan Komering Ilir (OKI) memiliki jumlah tertinggi dengan 610 titik. Berikutnya adalah Musi Banyuasin dengan 171 titik, Muara Enim 143 titik, dan Banyuasin 129 titik.",
+      "BPBD mengaitkan penyusutan tersebut dengan hujan yang mulai membasahi wilayah Sumatera Selatan sejak awal November. Dalam laporan yang sama, pantauan harian pada November disebut berada pada kisaran puluhan hingga ratusan titik, berbeda dari ribuan titik yang kerap terpantau pada Oktober.",
+      "Data ini menggambarkan jumlah hotspot hasil pemantauan, bukan luas kebakaran yang telah terverifikasi. Meski jumlahnya turun, pemantauan dan kesiapsiagaan di wilayah rawan tetap diperlukan.",
+    ],
+  },
+  {
+    id: "asap-taman-nasional-sembilang-2026-11-27",
+    slug: "asap-lahan-gambut-taman-nasional-sembilang",
+    judul: "Asap Masih Menyelimuti Lahan Gambut di Taman Nasional Sembilang",
+    kategori: "Penanganan Lapangan",
+    wilayah: "Taman Nasional Sembilang, Banyuasin, Sumsel",
+    sumber: "Balai TN Berbak dan Sembilang / detikSumbagsel",
+    sumberUrl:
+      "https://www.detik.com/sumbagsel/berita/d-8773557/asap-masih-menyelimuti-lahan-gambut-di-taman-nasional-sembilang",
+    gambar: "/images/berita/berita-4-asap-sembilang.jpg",
+    tanggalTerbit: "2026-11-27T23:30:00+07:00",
+    tanggalLabel: "27 November 2026",
+    unggulan: false,
+    ringkasan:
+      "Pantauan drone masih menemukan asap di kawasan gambut Taman Nasional Sembilang. Hujan setempat belum membasahi seluruh lapisan gambut, sehingga tim tetap melakukan pemantauan.",
+    isi: [
+      "Kebakaran di Taman Nasional Sembilang, Kabupaten Banyuasin, masih menyisakan asap pada akhir November 2026. Plt Kepala Balai Taman Nasional Berbak dan Sembilang, Ahmad Budiyana, menyampaikan bahwa pantauan drone dari Distrik Sei Benu masih menunjukkan asap.",
+      "Hujan sempat turun di lokasi, tetapi intensitasnya kecil dan belum membasahi seluruh lapisan gambut yang terbakar. Kondisi asap dilaporkan tidak setebal saat puncak musim kemarau, namun pemantauan di kawasan tersebut masih berlangsung.",
+      "Menurut keterangan yang dimuat detikSumbagsel, data Sipongi mencatat hotspot di Taman Nasional Sembilang nihil sejak 19 November. Tidak adanya hotspot pada pantauan itu tidak serta-merta berarti asap atau bara di lahan gambut telah sepenuhnya hilang.",
+      "Laporan tersebut menyebut kebakaran berada di Desa Tanah Pilih, Kecamatan Banyuasin II, dan telah berlangsung sejak Agustus. Luas lahan terdampak diperkirakan mencapai sekitar 8.000 hektare; angka ini merupakan perkiraan yang dikutip dari laporan media.",
+    ],
+  },
+  {
+    id: "evakuasi-mi17-seruyan-2026-11-19",
+    slug: "evakuasi-helikopter-mi17-seruyan-tuntas",
+    judul: "Evakuasi Helikopter Pemadam Mi-17 di Pesisir Seruyan Tuntas Dilakukan",
+    kategori: "Penanganan Lapangan",
+    wilayah: "Kab. Seruyan, Kalimantan Tengah",
+    sumber: "BPBD Kabupaten Seruyan / detikKalimantan",
+    sumberUrl:
+      "https://www.detik.com/kalimantan/berita/d-8759505/batang-ekor-diangkat-evakuasi-bangkai-helikopter-mi-17-di-seruyan-tuntas",
+    gambar: "/images/berita/berita-5-helikopter-seruyan.jpg",
+    tanggalTerbit: "2026-11-19T09:09:00+07:00",
+    tanggalLabel: "19 November 2026",
+    unggulan: false,
+    ringkasan:
+      "Evakuasi bangkai helikopter Mi-17V5 yang jatuh saat operasi pemadaman karhutla di Seruyan tuntas setelah bagian ekor berhasil diangkat pada 17 November 2026.",
+    isi: [
+      "Proses evakuasi helikopter Mi-17V5 milik TNI Angkatan Darat yang jatuh di perairan Desa Sungai Perlu, Kabupaten Seruyan, dinyatakan tuntas. Bagian terakhir berupa batang ekor helikopter berhasil diangkat pada 17 November 2026.",
+      "Helikopter tersebut mengalami kecelakaan pada 4 November saat menjalankan misi pengambilan air untuk operasi water bombing karhutla. DetikKalimantan melaporkan pesawat membawa delapan kru; tiga prajurit gugur dan lima kru lainnya selamat.",
+      "Pengangkatan batang ekor menjadi tahap akhir evakuasi dan menandai seluruh bagian bangkai pesawat telah diangkat dari lokasi. Proses ini dipantau oleh unsur TNI dan pemerintah daerah.",
+      "Operasi melibatkan personel TNI, Tim Reaksi Cepat BPBD Kabupaten Seruyan, serta unsur gabungan lainnya. BPBD menyampaikan bahwa kerja sama lintas instansi mendukung penyelesaian evakuasi di tengah kondisi lapangan yang menantang.",
+    ],
+  },
+  {
+    id: "karhutla-luwu-kolaka-timur-2026-11",
+    slug: "karhutla-luwu-kolaka-timur-hanguskan-55-hektare",
+    judul: "BNPB Catat Karhutla di Luwu dan Kolaka Timur Hanguskan 5,5 Hektare Lahan",
+    kategori: "Penanganan Lapangan",
+    wilayah: "Kab. Luwu, Sulsel & Kolaka Timur, Sultra",
+    sumber: "BNPB / iNews",
+    sumberUrl:
+      "https://www.inews.id/news/nasional/bnpb-catat-karhutla-terjadi-di-luwu-dan-kolaka-timur-hanguskan-55-hektare-lahan",
+    gambar: "/images/berita/berita-6-karhutla-sulawesi.jpg",
+    gambarFit: "contain",
+    tanggalTerbit: "2026-11-01T00:00:00+07:00",
+    tanggalLabel: "November 2026",
+    unggulan: false,
+    ringkasan:
+      "BNPB melaporkan dua kejadian karhutla di Kabupaten Luwu dan Kolaka Timur dengan total luas lahan terbakar sekitar 5,5 hektare. Api berhasil dipadamkan oleh tim gabungan bersama warga.",
+    isi: [
+      "BNPB mencatat dua kejadian kebakaran hutan dan lahan di Sulawesi Selatan dan Sulawesi Tenggara pada akhir Oktober 2026. Total lahan yang terbakar dalam dua kejadian tersebut diperkirakan mencapai 5,5 hektare.",
+      "Kejadian pertama berlangsung di lahan kosong milik warga di Desa Karang-karangan, Kecamatan Bua, Kabupaten Luwu. Luas terdampak diperkirakan sekitar empat hektare; api dilaporkan cepat merambat karena kondisi lahan kering dan angin kencang.",
+      "Kebakaran kedua terjadi di Desa Woiha, Kabupaten Kolaka Timur, pada kebun warga yang ditanami kelapa sawit muda dan sagu. BNPB memperkirakan luas lahan terbakar sekitar 1,5 hektare dan melaporkan tidak ada korban jiwa.",
+      "BPBD setempat melakukan penanganan dan asesmen bersama unsur terkait, dengan bantuan warga dalam proses pemadaman. Kedua kejadian dilaporkan berhasil dipadamkan paling lambat pada 31 Oktober 2026.",
+    ],
+  },
+];

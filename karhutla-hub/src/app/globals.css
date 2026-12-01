@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --background: #f3f6f2;
-  --foreground: #18372e;
+  --foreground: #000000;
   --surface: #ffffff;
   --surface-soft: #e8eee8;
   --forest: #174a3a;
@@ -835,4 +835,8 @@ a {
     gap: 7px;
     padding: 14px 18px;
   }
+}
+a.bg-\[\#174a3a\],
+button.bg-\[\#174a3a\] {
+  color: #ffffff !important;
 }
