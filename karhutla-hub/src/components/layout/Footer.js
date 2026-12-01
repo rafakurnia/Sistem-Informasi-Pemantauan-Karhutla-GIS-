@@ -6,14 +6,16 @@ import { usePathname } from "next/navigation";
 
 const relatedLinks = [
   { label: "Peta Interaktif", href: "/" },
-  { label: "Dasbor Admin", href: "/dashboard/admin" },
-  { label: "Area Pelapor", href: "/dashboard/pelapor" },
+  { label: "Data", href: "/data" },
+  { label: "Publikasi", href: "/publikasi" },
+  { label: "Dasbor", href: "/dashboard/admin" },
+  { label: "Buat Laporan", href: "/dashboard/pelapor" },
 ];
 
 const guideLinks = [
-  { label: "Data Karhutla", href: "/data/karhutla" },
-  { label: "Publikasi", href: "/publikasi" },
-  { label: "Panduan Peta GIS", href: "/publikasi/panduan-gis" },
+  { label: "Panduan Peta GIS", href: "/panduan-gis" },
+  { label: "Berita", href: "/berita" },
+  { label: "Tentang Kami", href: "/tentang-kami" },
 ];
 
 function FooterLinks({ links }) {

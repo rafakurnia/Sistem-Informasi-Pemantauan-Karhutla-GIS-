@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F7EF"/>
+      <stop offset="1" stop-color="#DCEBDD"/>
+    </linearGradient>
+    <linearGradient id="radar" x1="690" y1="106" x2="1091" y2="507" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#B9D7BF" stop-opacity=".35"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" stroke="#71977E" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="675" rx="28" fill="url(#grid)"/>
+  <circle cx="887" cy="320" r="248" fill="url(#radar)" stroke="#71977E" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="887" cy="320" r="182" stroke="#56866A" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="887" cy="320" r="116" stroke="#56866A" stroke-opacity=".32" stroke-width="2"/>
+  <circle cx="887" cy="320" r="50" stroke="#56866A" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M887 72V568M639 320H1135M712 145L1062 495M1062 145L712 495" stroke="#56866A" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M887 320 1052 150A236 236 0 0 1 1122 320Z" fill="#74A77D" fill-opacity=".2"/>
+  <path d="M887 320 1052 150" stroke="#3B7952" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="977" cy="258" r="11" fill="#E27442"/>
+  <circle cx="801" cy="367" r="8" fill="#E27442"/>
+  <circle cx="931" cy="413" r="7" fill="#E27442"/>
+  <circle cx="977" cy="258" r="22" stroke="#E27442" stroke-opacity=".38" stroke-width="3"/>
+  <circle cx="801" cy="367" r="17" stroke="#E27442" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M98 492C182 453 230 455 302 482C371 507 425 508 493 478V675H98V492Z" fill="#A9C9A8" fill-opacity=".58"/>
+  <path d="M98 540C185 507 258 516 322 542C384 567 439 556 493 535V675H98V540Z" fill="#71977E" fill-opacity=".45"/>
+  <text x="100" y="185" fill="#326146" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">PEMANTAUAN KARHUTLA</text>
+  <text x="96" y="263" fill="#173B2D" font-family="Arial, sans-serif" font-size="58" font-weight="800">Peringatan Dini</text>
+  <text x="100" y="310" fill="#526D5B" font-family="Arial, sans-serif" font-size="25">Pantau titik panas dan perkembangan cuaca</text>
+  <rect x="100" y="354" width="254" height="48" rx="24" fill="#286342"/>
+  <text x="227" y="385" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5">DATA &amp; KEWASPADAAN</text>
+</svg>

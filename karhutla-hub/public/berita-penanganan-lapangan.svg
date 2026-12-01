@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183D33"/>
+      <stop offset="1" stop-color="#37634C"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="820" y1="124" x2="1057" y2="492" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4B36C" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#E46E42" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="lines" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48 48 0" stroke="#E4F0E4" stroke-opacity=".06" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="675" rx="28" fill="url(#lines)"/>
+  <circle cx="925" cy="314" r="228" fill="url(#glow)"/>
+  <path d="M690 524 781 367 839 442 923 280 1018 435 1074 355 1170 524H690Z" fill="#DCE8D8" fill-opacity=".78"/>
+  <path d="M746 524 839 442 923 280 1018 435 1074 355 1170 524H746Z" fill="#A9C9A8" fill-opacity=".72"/>
+  <path d="M876 524 923 280 1018 435 1074 355 1170 524H876Z" fill="#6F9B78" fill-opacity=".75"/>
+  <path d="M922 282C897 335 916 365 945 391C973 417 964 455 929 486C1001 477 1037 430 1015 386C1001 358 974 341 980 305C959 316 943 334 939 355C928 332 929 309 922 282Z" fill="#E46E42"/>
+  <path d="M948 386C938 409 947 421 961 435C974 448 969 466 953 478C987 474 1004 452 994 432C987 419 974 410 977 394C967 399 960 408 958 418C953 408 952 397 948 386Z" fill="#F6C16F"/>
+  <path d="M842 210C825 233 825 250 842 267C859 250 859 233 842 210Z" fill="#E8F4EA"/>
+  <path d="M1070 200C1053 223 1053 240 1070 257C1087 240 1087 223 1070 200Z" fill="#E8F4EA" fill-opacity=".8"/>
+  <path d="M876 204C1001 138 1100 179 1158 235" stroke="#E7F0E5" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 12"/>
+  <text x="100" y="185" fill="#BBD5BE" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">PEMANTAUAN KARHUTLA</text>
+  <text x="96" y="263" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="58" font-weight="800">Penanganan Lapangan</text>
+  <text x="100" y="310" fill="#D4E1D4" font-family="Arial, sans-serif" font-size="25">Respons terpadu untuk melindungi warga dan lahan</text>
+  <rect x="100" y="354" width="254" height="48" rx="24" fill="#E46E42"/>
+  <text x="227" y="385" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5">AKSI DI LAPANGAN</text>
+</svg>

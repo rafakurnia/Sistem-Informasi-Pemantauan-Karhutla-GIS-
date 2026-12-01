@@ -25,17 +25,13 @@ const roleConfig = {
     badgeClass: "bg-rose-500/25 text-rose-200 border-rose-400/40",
     avatarBg: "bg-rose-700 text-white",
   },
-  petugas: {
-    label: "Petugas",
-    href: "/dashboard/petugas",
-    badgeClass: "bg-sky-500/25 text-sky-200 border-sky-400/40",
-    avatarBg: "bg-sky-700 text-white",
-  },
-  pelapor: {
-    label: "Pelapor",
-    href: "/dashboard/pelapor",
-    badgeClass: "bg-emerald-500/25 text-emerald-200 border-emerald-400/40",
-    avatarBg: "bg-emerald-700 text-white",
+  { label: "Data", href: "/data" },
+  {
+    label: "Publikasi",
+    children: [
+      { label: "Daftar Publikasi", href: "/publikasi" },
+      { label: "Panduan Peta GIS", href: "/panduan-gis" },
+    ],
   },
 };
 
