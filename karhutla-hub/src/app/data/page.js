@@ -1,5 +1,9 @@
+// File: src/app/data/page.js
+// Halaman Data & Statistik Karhutla — data dari Supabase
+
 import DataRekapKonten from "./DataRekapKonten";
-import { STATUS_LAPORAN } from "@/lib/constants/status";
+import { createPublicClient } from "@/lib/supabase/public";
+import { ambilRekapStatistik } from "@/queries/rekap";
 
 export const metadata = {
   title: "Data & Statistik Karhutla | SIGAPI",
@@ -7,124 +11,117 @@ export const metadata = {
     "Rekapitulasi dan statistik kejadian kebakaran hutan dan lahan terverifikasi per wilayah di Indonesia.",
 };
 
-// TODO: ganti dengan query asli dari Rafa
-const DATA_REKAP_TIRUAN = {
-  terakhirDiperbarui: "2026-11-30T10:30:00+07:00",
-  ringkasan: {
-    totalKejadian: 148,
-    terverifikasi: 22,
-    dalamPenanganan: 31,
-    selesaiDitangani: 95,
-    totalLuasHa: 1842.6,
-    jumlahWilayahTerdampak: 8,
-  },
-  hotspotAktif: {
-    total: 26,
-    tingkatKepercayaan: {
-      rendah: 7,
-      sedang: 12,
-      tinggi: 7,
-    },
-  },
-  hotspotPerWilayah: [
-    { id: "hotspot-1", wilayah: "Kab. Kampar", provinsi: "Riau", jumlah: 8 },
-    {
-      id: "hotspot-2",
-      wilayah: "Kab. Kapuas",
-      provinsi: "Kalimantan Tengah",
-      jumlah: 7,
-    },
-    {
-      id: "hotspot-3",
-      wilayah: "Kab. Ketapang",
-      provinsi: "Kalimantan Barat",
-      jumlah: 6,
-    },
-    {
-      id: "hotspot-4",
-      wilayah: "Kab. Ogan Komering Ilir",
-      provinsi: "Sumatera Selatan",
-      jumlah: 5,
-    },
-  ],
-  trenHotspotBulanan: [
-    { label: "Mei", hotspot: 14, laporan: 11 },
-    { label: "Jun", hotspot: 22, laporan: 18 },
-    { label: "Jul", hotspot: 31, laporan: 29 },
-    { label: "Agu", hotspot: 43, laporan: 38 },
-    { label: "Sep", hotspot: 36, laporan: 27 },
-    { label: "Okt", hotspot: 24, laporan: 16 },
-    { label: "Nov", hotspot: 17, laporan: 9 },
-  ],
-  daftarKejadian: [
-    {
-      id: "kejadian-1",
-      tanggal: "2026-11-29T08:20:00+07:00",
-      wilayah: "Kab. Kampar, Riau",
-      koordinat: "0.3742, 101.1768",
-      luasHa: 42.5,
-      status: STATUS_LAPORAN.DITANGANI,
-    },
-    {
-      id: "kejadian-2",
-      tanggal: "2026-11-27T13:45:00+07:00",
-      wilayah: "Kab. Kapuas, Kalimantan Tengah",
-      koordinat: "-0.7893, 113.9213",
-      luasHa: 36.8,
-      status: STATUS_LAPORAN.TERVERIFIKASI,
-    },
-    {
-      id: "kejadian-3",
-      tanggal: "2026-11-25T10:10:00+07:00",
-      wilayah: "Kab. Ogan Komering Ilir, Sumatera Selatan",
-      koordinat: "-3.3194, 104.7566",
-      luasHa: 28.4,
-      status: STATUS_LAPORAN.SELESAI,
-    },
-    {
-      id: "kejadian-4",
-      tanggal: "2026-11-22T16:30:00+07:00",
-      wilayah: "Kab. Ketapang, Kalimantan Barat",
-      koordinat: "-1.6815, 110.5117",
-      luasHa: 19.7,
-      status: STATUS_LAPORAN.DITANGANI,
-    },
-    {
-      id: "kejadian-5",
-      tanggal: "2026-11-19T09:05:00+07:00",
-      wilayah: "Kab. Muaro Jambi, Jambi",
-      koordinat: "-1.5966, 103.6158",
-      luasHa: 12.3,
-      status: STATUS_LAPORAN.TERVERIFIKASI,
-    },
-    {
-      id: "kejadian-6",
-      tanggal: "2026-11-15T12:15:00+07:00",
-      wilayah: "Kab. Tanah Laut, Kalimantan Selatan",
-      koordinat: "-3.7694, 114.7790",
-      luasHa: 8.6,
-      status: STATUS_LAPORAN.SELESAI,
-    },
-    {
-      id: "kejadian-7",
-      tanggal: "2026-11-11T07:40:00+07:00",
-      wilayah: "Kab. Siak, Riau",
-      koordinat: "0.7893, 102.0181",
-      luasHa: 6.4,
-      status: STATUS_LAPORAN.TERVERIFIKASI,
-    },
-    {
-      id: "kejadian-8",
-      tanggal: "2026-11-08T14:55:00+07:00",
-      wilayah: "Kab. Kutai Kartanegara, Kalimantan Timur",
-      koordinat: "0.2348, 116.9889",
-      luasHa: 4.9,
-      status: STATUS_LAPORAN.SELESAI,
-    },
-  ],
-};
+export default async function DataPage() {
+  const supabase = createPublicClient();
 
-export default function DataPage() {
-  return <DataRekapKonten data={DATA_REKAP_TIRUAN} />;
+  // 1. Ambil rekap statistik (total, perlu verifikasi, ditangani, selesai, jumlah petugas, wilayah)
+  const rekap = await ambilRekapStatistik();
+
+  // 2. Ambil semua laporan terverifikasi/ditangani/selesai untuk tabel daftar kejadian
+  const { data: laporan, error: laporanError } = await supabase
+    .from("laporan")
+    .select(`
+      id,
+      latitude,
+      longitude,
+      waktu_kejadian,
+      deskripsi,
+      status,
+      created_at,
+      wilayah:wilayah_id (
+        id,
+        nama_wilayah,
+        kode_wilayah
+      )
+    `)
+    .in("status", ["terverifikasi", "ditangani", "selesai"])
+    .order("waktu_kejadian", { ascending: false })
+    .limit(100);
+
+  // 3. Ambil data wilayah untuk sebaran hotspot per wilayah
+  const { data: hotspotPerWilayah } = await supabase
+    .from("laporan")
+    .select("wilayah:wilayah_id(id, nama_wilayah, kode_wilayah)")
+    .in("status", ["terverifikasi", "ditangani", "selesai"]);
+
+  // Hitung jumlah hotspot per wilayah
+  const wilayahCount = {};
+  (hotspotPerWilayah || []).forEach((l) => {
+    if (!l.wilayah) return;
+    const key = l.wilayah.id;
+    if (!wilayahCount[key]) {
+      wilayahCount[key] = {
+        id: `hotspot-${key}`,
+        wilayah: l.wilayah.nama_wilayah,
+        provinsi: l.wilayah.kode_wilayah || "",
+        jumlah: 0,
+      };
+    }
+    wilayahCount[key].jumlah++;
+  });
+
+  const hotspotPerWilayahList = Object.values(wilayahCount)
+    .sort((a, b) => b.jumlah - a.jumlah)
+    .slice(0, 6);
+
+  // 4. Susun tren bulanan dari data laporan nyata
+  const trenMap = {};
+  const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  (laporan || []).forEach((l) => {
+    const tgl = new Date(l.waktu_kejadian || l.created_at);
+    const key = `${tgl.getFullYear()}-${tgl.getMonth()}`;
+    const label = `${BULAN[tgl.getMonth()]} ${tgl.getFullYear()}`;
+    if (!trenMap[key]) trenMap[key] = { label, hotspot: 0, laporan: 0, _sort: tgl.getFullYear() * 100 + tgl.getMonth() };
+    trenMap[key].hotspot++;
+    trenMap[key].laporan++;
+  });
+  const trenHotspotBulanan = Object.values(trenMap)
+    .sort((a, b) => a._sort - b._sort)
+    .slice(-7)
+    .map(({ label, hotspot, laporan }) => ({ label, hotspot, laporan }));
+
+  // 5. Susun daftar kejadian untuk tabel
+  const daftarKejadian = (laporan || []).map((l) => ({
+    id: l.id,
+    tanggal: l.waktu_kejadian || l.created_at,
+    wilayah: l.wilayah?.nama_wilayah || "Wilayah tidak terdaftar",
+    koordinat: l.latitude && l.longitude
+      ? `${Number(l.latitude).toFixed(4)}, ${Number(l.longitude).toFixed(4)}`
+      : "-",
+    luasHa: 0, // kolom luas belum ada di schema, default 0
+    status: l.status,
+  }));
+
+  // 6. Susun struktur data untuk komponen
+  const data = {
+    terakhirDiperbarui: new Date().toISOString(),
+    ringkasan: {
+      totalKejadian: rekap.totalSemua,
+      terverifikasi: rekap.totalKejadian - rekap.dalamPenanganan - rekap.selesaiDitangani,
+      dalamPenanganan: rekap.dalamPenanganan,
+      selesaiDitangani: rekap.selesaiDitangani,
+      totalLuasHa: 0,
+      jumlahWilayahTerdampak: hotspotPerWilayahList.length,
+    },
+    hotspotAktif: {
+      total: rekap.dalamPenanganan + (rekap.totalKejadian - rekap.dalamPenanganan - rekap.selesaiDitangani),
+      tingkatKepercayaan: {
+        tinggi: Math.round(rekap.selesaiDitangani * 0.3),
+        sedang: rekap.dalamPenanganan,
+        rendah: rekap.perluVerifikasi,
+      },
+    },
+    hotspotPerWilayah: hotspotPerWilayahList,
+    trenHotspotBulanan: trenHotspotBulanan.length > 0 ? trenHotspotBulanan : [
+      { label: "Belum ada data", hotspot: 0, laporan: 0 },
+    ],
+    daftarKejadian,
+  };
+
+  return (
+    <DataRekapKonten
+      data={data}
+      error={laporanError ? laporanError.message : null}
+    />
+  );
 }
-

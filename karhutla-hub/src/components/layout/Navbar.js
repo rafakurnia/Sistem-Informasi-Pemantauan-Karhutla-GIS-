@@ -25,13 +25,17 @@ const roleConfig = {
     badgeClass: "bg-rose-500/25 text-rose-200 border-rose-400/40",
     avatarBg: "bg-rose-700 text-white",
   },
-  { label: "Data", href: "/data" },
-  {
-    label: "Publikasi",
-    children: [
-      { label: "Daftar Publikasi", href: "/publikasi" },
-      { label: "Panduan Peta GIS", href: "/panduan-gis" },
-    ],
+  petugas: {
+    label: "Petugas",
+    href: "/dashboard/petugas",
+    badgeClass: "bg-amber-500/25 text-amber-200 border-amber-400/40",
+    avatarBg: "bg-amber-700 text-white",
+  },
+  pelapor: {
+    label: "Pelapor",
+    href: "/dashboard/pelapor",
+    badgeClass: "bg-sky-500/25 text-sky-200 border-sky-400/40",
+    avatarBg: "bg-sky-700 text-white",
   },
 };
 
@@ -79,18 +83,12 @@ export default function Navbar() {
         { label: t("nav_create_report"), href: "/dashboard/pelapor" },
       ],
     },
-    {
-      label: t("nav_data"),
-      children: [
-        { label: t("nav_data_karhutla"), href: "/data/karhutla" },
-        { label: t("nav_hotspot_stats"), href: "/data/hotspot" },
-      ],
-    },
+    { label: t("nav_data"), href: "/data" },
     {
       label: t("nav_publications"),
       children: [
         { label: t("nav_pub_list"), href: "/publikasi" },
-        { label: t("nav_gis_guide"), href: "/publikasi/panduan-gis" },
+        { label: t("nav_gis_guide"), href: "/panduan-gis" },
       ],
     },
     { label: t("nav_news"), href: "/berita" },
