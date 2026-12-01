@@ -92,6 +92,10 @@ export default function PetaSipongiView({
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState(false);
 
+  // State reverse geocoding — alamat otomatis dari koordinat yang dipilih di peta
+  const [alamatOtomatis, setAlamatOtomatis] = useState("");
+  const [loadingAlamat, setLoadingAlamat] = useState(false);
+
   // State Laporan Lokal (untuk optimistic update)
   // Gabungkan laporan publik dengan laporan milik user sendiri (termasuk menunggu_verifikasi)
   // agar pin laporan sendiri tetap muncul di peta meski belum terverifikasi.
@@ -150,14 +154,45 @@ export default function PetaSipongiView({
     };
   }, [kejadianTersaring]);
 
-  // Handler klik peta untuk ambil koordinat
-  function handleSelectCoordinate(lat, lng) {
+  // Handler klik peta untuk ambil koordinat + reverse geocoding otomatis
+  async function handleSelectCoordinate(lat, lng) {
     setPickedCoord({ lat, lng });
     const latInput = document.getElementById("peta-form-lat");
     const lngInput = document.getElementById("peta-form-lng");
     if (latInput && lngInput) {
       latInput.value = lat.toFixed(5);
       lngInput.value = lng.toFixed(5);
+    }
+
+    // Reverse geocoding via Nominatim OpenStreetMap (gratis, tanpa API key)
+    setLoadingAlamat(true);
+    setAlamatOtomatis("");
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=id`,
+        { headers: { "Accept-Language": "id" } }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.display_name) {
+          // Ambil bagian ringkas: desa/kelurahan, kecamatan, kabupaten
+          const a = data.address || {};
+          const bagian = [
+            a.village || a.suburb || a.neighbourhood || a.hamlet,
+            a.county || a.city_district || a.municipality,
+            a.state || a.region,
+          ].filter(Boolean);
+          const alamat = bagian.length > 0 ? bagian.join(", ") : data.display_name.split(",").slice(0, 3).join(",").trim();
+          setAlamatOtomatis(alamat);
+          // Isi juga ke input alamat di form
+          const alamatInput = document.getElementById("peta-form-alamat");
+          if (alamatInput) alamatInput.value = alamat;
+        }
+      }
+    } catch {
+      // Gagal fetch geocoding — biarkan user isi manual, tidak perlu error
+    } finally {
+      setLoadingAlamat(false);
     }
   }
 
@@ -743,13 +778,26 @@ export default function PetaSipongiView({
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1 uppercase tracking-wider">
                     Alamat / Patokan Lokasi
+                    {loadingAlamat && (
+                      <span className="ml-2 text-[10px] font-normal text-slate-400 animate-pulse">
+                        Mencari alamat…
+                      </span>
+                    )}
                   </label>
                   <input
+                    id="peta-form-alamat"
                     name="alamat"
                     type="text"
+                    defaultValue={alamatOtomatis}
+                    key={alamatOtomatis}
                     placeholder="Contoh: Desa Rimba Panjang, KM 18 pinggir jalan poros"
                     className="w-full text-xs p-2.5 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-[#166534]"
                   />
+                  {alamatOtomatis && (
+                    <p className="mt-1 text-[10px] text-emerald-600 flex items-center gap-1">
+                      📍 Alamat terdeteksi otomatis — bisa diedit sesuai kebutuhan
+                    </p>
+                  )}
                 </div>
 
                 <div>

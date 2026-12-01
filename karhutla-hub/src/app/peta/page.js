@@ -4,6 +4,7 @@
 import { ambilLaporanPublik, ambilLaporanSaya, ambilAntreanVerifikasi } from "@/queries/laporan";
 import { ambilDaftarWilayah } from "@/queries/wilayah";
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import PetaSipongiView from "@/components/map/PetaSipongiView";
 
 export const metadata = {
@@ -15,11 +16,49 @@ export const metadata = {
 export default async function PetaHotspotPage() {
   const supabase = await createClient();
 
-  // 1. Ambil Data Titik Hotspot & Wilayah dari Database Supabase
-  const [laporanPublik, daftarWilayah] = await Promise.all([
-    ambilLaporanPublik(),
+  // 1. Ambil semua laporan yang layak tampil di peta publik
+  //    termasuk menunggu_verifikasi agar titik kuning juga muncul untuk semua pengunjung
+  const publicSupabase = createPublicClient();
+  const [{ data: semuaLaporan }, daftarWilayah] = await Promise.all([
+    publicSupabase
+      .from("laporan")
+      .select(`
+        id,
+        latitude,
+        longitude,
+        waktu_kejadian,
+        deskripsi,
+        status,
+        catatan_petugas,
+        created_at,
+        wilayah:wilayah_id (
+          id,
+          nama_wilayah,
+          kode_wilayah
+        ),
+        fotos:laporan_foto (
+          id,
+          foto_url
+        ),
+        tindak_lanjut (
+          id,
+          keterangan,
+          created_at,
+          bukti:bukti_penanganan (
+            id,
+            foto_url,
+            deskripsi
+          )
+        )
+      `)
+      .in("status", ["menunggu_verifikasi", "terverifikasi", "ditangani", "selesai"])
+      .not("latitude", "is", null)
+      .not("longitude", "is", null)
+      .order("waktu_kejadian", { ascending: false }),
     ambilDaftarWilayah(),
   ]);
+
+  const laporanAwal = semuaLaporan || [];
 
   // 2. Cek Sesi & Profil Pengguna Aktif
   const {
@@ -46,16 +85,6 @@ export default async function PetaHotspotPage() {
         antreanVerifikasi = await ambilAntreanVerifikasi();
       }
     }
-  }
-
-  // 3. Gabungkan laporan publik dengan antrean verifikasi untuk petugas/admin
-  //    agar titik kuning (menunggu_verifikasi) juga tampil di peta mereka.
-  //    Hindari duplikat berdasarkan ID.
-  let laporanAwal = laporanPublik || [];
-  if (antreanVerifikasi.length > 0) {
-    const idPublik = new Set(laporanAwal.map((l) => l.id));
-    const tambahanAntrean = antreanVerifikasi.filter((l) => !idPublik.has(l.id));
-    laporanAwal = [...laporanAwal, ...tambahanAntrean];
   }
 
   return (
